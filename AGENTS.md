@@ -141,8 +141,8 @@ reserved for completion, an explicit user-requested pause, or a genuine blocker.
 - For any slice touching CloudShare or another live integration, follow
   `docs/architecture/integration-slice-protocol.md` before coding, during implementation, and before review.
 - Before adding or changing CloudShare v4 endpoint paths, consult
-  the current OpenAPI exports listed in `D:/Code_projects/CloudShare/cloudshare-home/cloudshare/api/README.md`
-  and the portal evidence in `docs/api/cloudshare-api-reference.md`.
+  the [current API reference](docs/api/cloudshare-api-reference.md#current-api-reference)
+  for contract lookup and the portal evidence in that document.
   Do not infer paths from naming patterns.
 - Prefer boring, explicit code over clever abstractions.
 - Displayed portal dates/times must use deterministic ISO 8601-style formats rather than locale-dependent rendering. Use a `YYYY-MM-DD...` shape, and make the timezone explicit whenever the view is showing UTC or another non-local reference time.

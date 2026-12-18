@@ -134,7 +134,7 @@ guarantee or proof of connectivity. See GAP-36 for dated evidence and limits. Ex
   - Source date: 2026-07-10.
   - API title/version in export: `CloudShare Guided Journey APIs` / `1.0.0`.
 
-When changing CloudShare v4 integration code, check the current export in Home. If the live tenant
+When changing CloudShare v4 integration code, follow [Current API reference](#current-api-reference) for contract lookup. If the live tenant
 contradicts the export, update `docs/api/cloudshare-gap-report.md` with the live evidence and keep
 the adapter isolated behind `src/integrations/cloudshare`.
 
@@ -207,7 +207,7 @@ Synthetic-ID HTTP 400 proves input-rejection diagnostics only; valid-missing 404
 coverage. GAP-28 is unchanged and GAP-33 remains a complete-history contract gap.
 
 - Do not use `/api/v3/class/*` endpoints for Accelerate Experience user properties.
-- Do not invent v4 endpoint paths from surrounding naming patterns; verify them in the current export listed by Home.
+- Do not invent v4 endpoint paths from surrounding naming patterns; verify them using [Current API reference](#current-api-reference).
 - Preserve typed request/response models at the `integrations/cloudshare` boundary.
 - Keep failed CloudShare calls supportable with redacted method/path/status/request/response evidence.
 - When CloudShare docs and live behavior differ, prefer the live-safe adapter behavior and record the

@@ -9,8 +9,8 @@ It exists because Slice 1 exposed that "tests exist" is not enough for integrati
   framework-agnostic `src/api/*` handler before or alongside the UI. UI components must call the
   same API a script or E2E test can call.
 - Build through the real integration adapter seam. Mock CloudShare only at `integrations/cloudshare`, never inside `domain`.
-- Verify protocol details against the current CloudShare Home exports identified via
-  `docs/api/cloudshare-api-reference.md`, the CloudShare docs, the known-good Postman implementation
+- Verify protocol details against the contract identified via the
+  [current API reference](../api/cloudshare-api-reference.md#current-api-reference), the CloudShare docs, the known-good Postman implementation
   where available, and the live tenant before relying on them.
 - Treat local live credentials in `.env.e2e.local` as the development evidence path. Do not commit real credentials.
   In Codex worktrees where `.env.e2e.local` is absent, the user's seed credential file is
@@ -32,7 +32,7 @@ It exists because Slice 1 exposed that "tests exist" is not enough for integrati
 2. Define the portal API endpoint(s) first: method, path, auth/session requirement, request body,
    response body, status codes, redaction rules, and idempotency / retry behavior.
 3. Identify every CloudShare endpoint, auth scheme, response shape, and failure mode the slice depends on.
-   Verify paths in the current OpenAPI exports listed by CloudShare Home. Use the portal API
+   Verify paths using the [current API reference](../api/cloudshare-api-reference.md#current-api-reference). Use the portal API
    reference for historical evidence and never infer paths from adjacent endpoint names.
 4. For any uncertain CloudShare behavior, write or run the smallest live probe at the integration seam before building UI or domain behavior around it.
 5. Decide the support diagnostic payload before implementation, so failures are supportable from the first live run. For CloudShare API calls, retain request/query and provider-response bodies verbatim in protected Customer-scoped admin diagnostics, preserve only the explicit safe operational request-header allowlist and mask every other header, and keep bodies out of generic traces and ordinary client surfaces.
