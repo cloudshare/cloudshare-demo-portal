@@ -1,14 +1,8 @@
 # CloudShare API Reference Sources
 
-## New work and optional CloudShare Home reference (2026-11-23)
+## Current API reference
 
-For new endpoint/schema work, prefer the 23 November 2026 Experience v4, Infrastructure v4,
-OAuth v4 and Classic v3 exports listed in
-`D:/Code_projects/CloudShare/cloudshare-home/cloudshare/api/README.md`, when that optional local
-checkout is available. Read the appropriate bundle and this repository's dated behavioural evidence.
-If Home is unavailable, retain the checked-in exports below as dated references and obtain an
-approved current contract before assuming newer API behaviour. Keep all checked-in snapshots and
-untracked local evidence intact; historical exports underpin reproducible findings.
+For CloudShare endpoint and schema lookup, use the current OpenAPI exports listed in the CloudShare Home API guide at `D:/Code_projects/CloudShare/cloudshare-home/cloudshare/api/README.md`. Check the linked changelog and production availability before relying on an operation. Keep dated exports for historical evidence. If Home is unavailable, obtain a current published contract before making API changes.
 
 ### Explicit shared Accelerate live-test selection
 
@@ -42,8 +36,7 @@ comparison passed; native acceptance is recorded separately in the
 [acceptance record](../discovery/2026-10-29-trial-guest-credentials.md). No new provider path,
 credential cache or general redaction exception is introduced.
 
-This project keeps local CloudShare API exports so implementation agents do not infer endpoint
-paths from memory or from earlier slices.
+The local exports preserve the contracts used for earlier portal findings.
 
 ## Source and implementation status (2026-10-28)
 
@@ -51,7 +44,7 @@ A–D are merged at baseline `3f324b2a`. The [closeout inventory](../discovery/2
 records every production consumer, current official v3/v4 source searches and exact reviewed/merge
 heads. It supersedes pending-merge checkpoints below without rewriting their dated evidence.
 
-**PUBLISHED CONTRACT:** The [current official Infrastructure 4.0 source](https://cloudshare.stoplight.io/api/v1/projects/cloudshare/AccelerateAPI/nodes/reference/infrastructure-Public-API.openapi.json?branch=main)
+**PUBLISHED CONTRACT:** The [Infrastructure 4.0 source used for this review](https://cloudshare.stoplight.io/api/v1/projects/cloudshare/AccelerateAPI/nodes/reference/infrastructure-Public-API.openapi.json?branch=main)
 was downloaded on 2026-10-26 and preserved in the export listed below. Projects and Project-scoped
 Policy list/detail use this contract. The July Experience export has a different scope.
 
@@ -95,7 +88,7 @@ Archive remains v3, never Environment DELETE. See the
 [acceptance matrix, chronology and preservation limits](../discovery/2026-10-26-suspend-resume-v4-migration.md).
 That checkpoint preceded final documentation review; PR #475 has since merged as recorded in the closeout ledger.
 
-## Local Reference Files
+## Historical reference files
 
 - `docs/api/assets/cloudshare-api-v3-2026-10-29.json`
   - Immutable user-provided Stoplight bundle, received 2026-10-29; original export date unknown.
@@ -127,7 +120,7 @@ a server-side derived signal and rechecks it before requesting a file; this is n
 guarantee or proof of connectivity. See GAP-36 for dated evidence and limits. Exports remain unchanged.
 
 - `docs/api/assets/cloudshare-infrastructure-v4-2026-10-26.json`
-  - Current official Infrastructure 4.0 OpenAPI export, retrieved 2026-10-26.
+  - Infrastructure 4.0 OpenAPI export, retrieved 2026-10-26.
   - Project/Policy contracts: `/v4/projects`, `/v4/projects/{projectId}/policies`,
     `/v4/projects/{projectId}/policies/{policyId}`; `PolicyBriefResponse` / `PolicyResponse`.
   - SHA-256: `58d85edb9f8982c9130138c120dcbd5546d9bf3eb140be4a763a174d11f7c325`.
@@ -141,7 +134,7 @@ guarantee or proof of connectivity. See GAP-36 for dated evidence and limits. Ex
   - Source date: 2026-07-10.
   - API title/version in export: `CloudShare Guided Journey APIs` / `1.0.0`.
 
-When changing CloudShare v4 integration code, check these local exports first. If the live tenant
+When changing CloudShare v4 integration code, check the current export in Home. If the live tenant
 contradicts the export, update `docs/api/cloudshare-gap-report.md` with the live evidence and keep
 the adapter isolated behind `src/integrations/cloudshare`.
 
@@ -214,7 +207,7 @@ Synthetic-ID HTTP 400 proves input-rejection diagnostics only; valid-missing 404
 coverage. GAP-28 is unchanged and GAP-33 remains a complete-history contract gap.
 
 - Do not use `/api/v3/class/*` endpoints for Accelerate Experience user properties.
-- Do not invent v4 endpoint paths from surrounding naming patterns; verify them in the local export.
+- Do not invent v4 endpoint paths from surrounding naming patterns; verify them in the current export listed by Home.
 - Preserve typed request/response models at the `integrations/cloudshare` boundary.
 - Keep failed CloudShare calls supportable with redacted method/path/status/request/response evidence.
 - When CloudShare docs and live behavior differ, prefer the live-safe adapter behavior and record the
