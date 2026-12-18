@@ -2,7 +2,7 @@
 
 ## Current API reference
 
-For CloudShare endpoint and schema lookup, use the current OpenAPI exports listed in the CloudShare Home API guide at `D:/Code_projects/CloudShare/cloudshare-home/cloudshare/api/README.md`. Check the linked changelog and production availability before relying on an operation. Keep dated exports for historical evidence. If Home is unavailable, obtain a current published contract before making API changes.
+For CloudShare endpoint and schema lookup, use the current OpenAPI exports listed in the CloudShare Home API guide at `D:/Code_projects/CloudShare/cloudshare-home/cloudshare/api/README.md`. Check the linked changelog and production availability before relying on an operation. Keep dated exports for historical evidence. If Home is unavailable, obtain the current published [v4 contract](https://docs.cloudshare.com/specs/cloudshare-api-v4.json) or [v3 contract](https://docs.cloudshare.com/specs/cloudshare-api-v3.json) before making API changes. Publication alone does not confirm production availability; confirm availability through release information or a safe live-tenant check before relying on an operation.
 
 ### Explicit shared Accelerate live-test selection
 
