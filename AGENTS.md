@@ -134,6 +134,9 @@ reserved for completion, an explicit user-requested pause, or a genuine blocker.
   click or submit the changed controls, capture browser console errors/warnings, and record both the
   interaction evidence and console result in the PR. Layout-only checks such as screenshots,
   DOM presence, or overflow measurements are not enough by themselves.
+- Before human QA for a new or changed warning, apply the portal's existing warning panel style
+  and include a visible **Warning** label. Trigger the warning in a browser and verify the
+  label and panel are visually distinct from surrounding text.
 
 ## Engineering discipline
 
