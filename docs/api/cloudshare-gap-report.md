@@ -2485,3 +2485,35 @@ fully understood and mitigated.]
 
 *Last updated: 2026-11-18 (added GAP-37 on VM network adapter details).
 Maintained by: portal team. Append new entries above the gap template; do not renumber existing gaps.*
+
+## #541 defensive preparation — provider contract pending
+
+The current `/enter` redirect remains active so launch and reopen continue working.
+It exposes the original sponsored link in browser redirect traffic; this preparation
+**does not meet #541's browser credential containment or first-use acceptance**.
+
+`LabLaunch.loginUrl` now uses the established portal SecretBox and master key at
+rest, with an `encrypted:v1:` envelope in the existing column. All repository saves
+encrypt; repository reads decrypt only in server code. Legacy HTTPS plaintext rows
+are promoted on read using a conditional update that cannot overwrite a concurrent
+save. Untouched legacy rows and pre-existing backups remain plaintext until read or
+separately migrated; retain and protect the master key and backups. Unknown formats
+and unreadable ciphertext fail with a fixed safe error. No schema migration is needed.
+Protected Customer-scoped diagnostics retain their existing verbatim evidence policy.
+
+`integrations/cloudshare/protected-viewer-handoff.ts` is a disconnected defensive
+contract exercised only by synthetic fixtures. Its injected provider receives the
+server credential and expected Customer/Candidate/Participant/environment identity;
+the caller receives only a pre-agreed exact non-secret Viewer destination. Unexpected
+responses and failures produce fixed errors, with no upstream relay or blind retry.
+Correlation checks do not establish authentication. A future accepted live adapter
+must retain protected diagnostics internally and prove independent session binding
+before this seam can be connected to entry. There is no credential capture, token
+relay, redirect-chain traversal, or live CloudShare exchange in this preparation.
+
+SUP-5477 must still establish supported handoff behavior, independent first-redemption
+protection, expiry, revocation and final Viewer authorization. Chris's independent-browser
+first-use test succeeded; rejection after first use is not first-use protection. The
+original sponsored link, downstream authentication token, authenticated Viewer session
+and final Viewer URL remain four distinct stages requiring separate live evidence.
+No partner rollout or security acceptance follows from these synthetic tests.

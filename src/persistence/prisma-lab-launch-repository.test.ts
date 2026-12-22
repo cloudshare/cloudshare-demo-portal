@@ -1,5 +1,6 @@
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { PrismaClient } from "@prisma/client";
+import { createSecretBox } from "@/security/secret-box";
 import { createPrismaLabLaunchRepository } from "./prisma-lab-launch-repository";
 
 const prisma = new PrismaClient();
@@ -25,7 +26,7 @@ afterEach(async () => {
 });
 
 describe("createPrismaLabLaunchRepository", () => {
-  it("correlates a pending launch by CloudShare webhook owner even when the environment name is the blueprint name", async () => {
+  it("preserves pending correlation and launch/reopen credentials while encrypting legacy and new stored links", async () => {
     const suffix = Date.now();
     const customer = await prisma.customer.create({
       data: {
@@ -101,7 +102,7 @@ describe("createPrismaLabLaunchRepository", () => {
       },
     });
 
-    const repository = createPrismaLabLaunchRepository(prisma);
+    const repository = createPrismaLabLaunchRepository(prisma, createSecretBox(Buffer.alloc(32, 3)));
 
     await expect(
       repository.findPendingEnvironmentCorrelation?.({
@@ -114,5 +115,20 @@ describe("createPrismaLabLaunchRepository", () => {
       participantEmail: "candidate4@myplace.demo",
       environmentExternalId: undefined,
     });
+    const launch = await repository.findById(`launch-lab-launch-${suffix}`);
+    expect(launch?.loginUrl).toBe("https://use.cloudshare.com/Ent/Course.mvc/ClassSponsoredLink/token");
+    const migrated = await prisma.labLaunch.findUniqueOrThrow({ where: { id: launch!.id } });
+    expect(migrated.loginUrl).not.toContain("ClassSponsoredLink");
+    expect(migrated.loginUrl).toMatch(/^encrypted:v1:/);
+
+    await prisma.labLaunch.delete({ where: { id: launch!.id } });
+    await repository.save({ ...launch!, loginUrl: "https://synthetic.example/secret-sentinel" });
+    const stored = await prisma.labLaunch.findUniqueOrThrow({ where: { id: launch!.id } });
+    expect(stored.loginUrl).not.toContain("secret-sentinel");
+    await repository.save({ ...launch!, loginUrl: "https://synthetic.example/secret-sentinel" });
+    expect((await prisma.labLaunch.findUniqueOrThrow({ where: { id: launch!.id } })).loginUrl).not.toContain("secret-sentinel");
+    expect((await repository.findByExamAttemptId(attempt.id))?.loginUrl).toBe("https://synthetic.example/secret-sentinel");
+    await prisma.labLaunch.update({ where: { id: launch!.id }, data: { loginUrl: "encrypted:v1:invalid-secret-sentinel" } });
+    await expect(repository.findById(launch!.id)).rejects.toThrow("Stored lab launch credential could not be read.");
   });
 });
