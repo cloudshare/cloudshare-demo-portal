@@ -1,9 +1,33 @@
 import type { PrismaClient } from "@prisma/client";
 import type { LabLaunch, LabLaunchRepository } from "@/domain/lab-launch";
 
-export function createPrismaLabLaunchRepository(prisma: PrismaClient): LabLaunchRepository {
+import type { SecretBox } from "@/security/secret-box";
+
+const CREDENTIAL_PREFIX = "encrypted:v1:";
+
+export function createPrismaLabLaunchRepository(prisma: PrismaClient, secrets: SecretBox): LabLaunchRepository {
+  async function hydrate(row: Parameters<typeof toDomain>[0]): Promise<LabLaunch> {
+    try {
+      if (row.loginUrl.startsWith(CREDENTIAL_PREFIX)) {
+        return toDomain({ ...row, loginUrl: secrets.decrypt(row.loginUrl.slice(CREDENTIAL_PREFIX.length)) });
+      }
+      // Existing deployments stored HTTPS links directly. Promote on read without
+      // overwriting a concurrent save. Unknown formats never become redirects.
+      const url = new URL(row.loginUrl);
+      if (url.protocol !== "https:") throw new Error("Invalid legacy credential");
+      await prisma.labLaunch.updateMany({
+        where: { id: row.id, loginUrl: row.loginUrl },
+        data: { loginUrl: CREDENTIAL_PREFIX + secrets.encrypt(row.loginUrl) },
+      });
+      return toDomain(row);
+    } catch {
+      // Prisma and crypto errors can carry credential-bearing arguments.
+      throw new Error("Stored lab launch credential could not be read.");
+    }
+  }
   return {
     async save(launch: LabLaunch): Promise<void> {
+      const loginUrl = CREDENTIAL_PREFIX + secrets.encrypt(launch.loginUrl);
       await prisma.labLaunch.upsert({
         where: { id: launch.id },
         update: {
@@ -15,7 +39,7 @@ export function createPrismaLabLaunchRepository(prisma: PrismaClient): LabLaunch
           experienceId: launch.experienceId,
           environmentExternalId: launch.environmentExternalId ?? null,
           environmentId: launch.environmentId ?? null,
-          loginUrl: launch.loginUrl,
+          loginUrl,
           status: launch.status,
           createdAt: launch.createdAt,
         },
@@ -29,7 +53,7 @@ export function createPrismaLabLaunchRepository(prisma: PrismaClient): LabLaunch
           experienceId: launch.experienceId,
           environmentExternalId: launch.environmentExternalId ?? null,
           environmentId: launch.environmentId ?? null,
-          loginUrl: launch.loginUrl,
+          loginUrl,
           status: launch.status,
           createdAt: launch.createdAt,
         },
@@ -38,12 +62,12 @@ export function createPrismaLabLaunchRepository(prisma: PrismaClient): LabLaunch
 
     async findById(id: string): Promise<LabLaunch | null> {
       const row = await prisma.labLaunch.findUnique({ where: { id } });
-      return row ? toDomain(row) : null;
+      return row ? hydrate(row) : null;
     },
 
     async findByExamAttemptId(examAttemptId: string): Promise<LabLaunch | null> {
       const row = await prisma.labLaunch.findUnique({ where: { examAttemptId } });
-      return row ? toDomain(row) : null;
+      return row ? hydrate(row) : null;
     },
 
     async findByCustomerIdAndEnvironmentExternalId(
@@ -59,7 +83,7 @@ export function createPrismaLabLaunchRepository(prisma: PrismaClient): LabLaunch
         },
         orderBy: { createdAt: "desc" },
       });
-      return row ? toDomain(row) : null;
+      return row ? hydrate(row) : null;
     },
 
     async findPendingEnvironmentCorrelation({
@@ -84,7 +108,7 @@ export function createPrismaLabLaunchRepository(prisma: PrismaClient): LabLaunch
         },
         orderBy: { createdAt: "desc" },
       });
-      return row ? toDomain(row) : null;
+      return row ? hydrate(row) : null;
     },
   };
 }

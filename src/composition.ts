@@ -480,7 +480,10 @@ export function getServices(): Services {
 
   // CloudShare lab launch. The transport (live fetch vs fixture replay) is chosen
   // by PORTAL_MODE; the provisioner and launch flow are identical either way.
-  const labLaunches = createPrismaLabLaunchRepository(prisma);
+  const cloudshareSecretBox = createSecretBox(
+    Buffer.from(config.secrets.portalMasterKey, "base64"),
+  );
+  const labLaunches = createPrismaLabLaunchRepository(prisma, cloudshareSecretBox);
 
   // Webhook receiver & polling source-of-truth. In demo mode the simulator is BOTH
   // the webhook emitter, the authoritative poll target, AND the suspend/resume
@@ -521,9 +524,6 @@ export function getServices(): Services {
   const adminExamAttemptDiagnosticContexts =
     createPrismaAdminExamAttemptDiagnosticContextRepository(prisma);
   const examAuthoringCache = createInMemoryExamAuthoringCacheRepository();
-  const cloudshareSecretBox = createSecretBox(
-    Buffer.from(config.secrets.portalMasterKey, "base64"),
-  );
   const cloudshareConnections = createCloudShareConnectionRepository(
     prisma,
     cloudshareSecretBox,
