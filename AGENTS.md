@@ -390,3 +390,10 @@ Automated tests are **necessary but not sufficient**. Such a slice is not done u
 
 DoD for integration slices = lint + typecheck + automated tests + **live end-to-end verification** +
 **support diagnostics confirmed in the real flow**.
+
+## Local workspace
+
+In the local CloudShare workspace, start with [Home instructions](<D:/Code_projects/CloudShare/cloudshare-home/AGENTS.md>) and the [project index](<D:/Code_projects/CloudShare/cloudshare-home/projects.md>).
+Follow the mandatory Home build cycle and retain stricter project rules. Read relevant Home and project guides before design.
+Use the [API guide](<D:/Code_projects/CloudShare/cloudshare-home/cloudshare/api/README.md>) for shared specs and credential handling.
+If Home is unavailable, follow the portable checkout instructions above.
